@@ -11,16 +11,42 @@ const token = process.env.TELEGRAM_BOT_TOKEN
 const bot = new TelegramBot(token, { polling: true })
 let lastMessageTime = 0
 async function createPrediction (text) {
+  // const response = await axios.post(
+  //   'https://api.replicate.com/v1/models/black-forest-labs/flux-1.1-pro-ultra/predictions',
+  //   {
+  //     // Pinned to a specific version of Stable Diffusion
+  //     // See https://replicate.com/stability-ai/stable-diffussion/versions
+  //     // version:
+  //     //   '9c77a3c2f884193fcee4d89645f02a0b9def9434f9e03cb98460456b831c8772', //stable-diffussion
+  //     input: { 
+  //              prompt: text,
+  //            }
+  //   },
+  //   {
+  //     headers: {
+  //       Authorization: `Token ${process.env.REPLICATE_API_TOKEN}`,
+  //       'Content-Type': 'application/json'
+  //     }
+  //   }
+  // )
+
   const response = await axios.post(
-    'https://api.replicate.com/v1/models/black-forest-labs/flux-1.1-pro-ultra/predictions',
+    'https://api.replicate.com/v1/predictions',
     {
       // Pinned to a specific version of Stable Diffusion
       // See https://replicate.com/stability-ai/stable-diffussion/versions
-      // version:
-      //   '9c77a3c2f884193fcee4d89645f02a0b9def9434f9e03cb98460456b831c8772', //stable-diffussion
+      version:
+        'e90b0b680b1dca1bab496f163fdfc7cff174f7cd18d094bf57664f1891f2e857', //stable-diffussion
       input: { 
-               prompt: text,
-             }
+              prompt: "a photo of drinking coffee",
+              subject: "https://replicate.delivery/pbxt/L0zsfzDksPzHycenLUETwGDRdWDq0GCZLz0Smp51OSRylXkN/Screenshot%202024-05-31%20at%2014.44.15.png",
+              output_format: "webp",
+              output_quality: 80,
+              negative_prompt: "",
+              randomise_poses: true,
+              number_of_outputs: 1,
+              number_of_images_per_pose: 1
+            }
     },
     {
       headers: {
